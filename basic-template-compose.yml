@@ -1,0 +1,19 @@
+services:
+
+  app:
+    image:
+    container_name:
+    ports:
+      -
+    volumes:
+    enviromant:
+    network:
+    depends_on:
+    restart:
+    command:
+    entrypoint:
+    build:
+network:
+
+volumes:
+

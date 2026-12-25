@@ -1,0 +1,9 @@
+#Service name: nginx
+##Image: nginx:latest
+#Host Port: 8080
+#Container Port: 80
+services:
+  web:
+    image: nginx:latest
+    ports: 
+      - "8080:80"

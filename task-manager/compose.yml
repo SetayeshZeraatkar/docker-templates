@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: task-management-backend:1.0
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: database 
+      DB_NAME: my_database
+      DB_USER: setayesh
+      DB_PASSWORD: 1234
+      DB_PORT: 5432
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: task-management-frontend:1.0
+    ports:
+      - "8080:80"
+    depends_on:
+       - backend
+
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: my_database
+      POSTGRES_USER: setayesh
+      POSTGRES_PASSWORD: 1234
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:

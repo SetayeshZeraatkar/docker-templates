@@ -1,0 +1,22 @@
+#############################################################################
+#Project: Multi_Servic Docke COmpose with Nginx and Flask
+#Services:
+#  - web: Nginx Web Server
+#  - app: Flask Application
+#Images: 
+#  - nginx:latest
+#  - simple-webapp-flask:latest
+#Ports:
+#  - web: 8080:80
+#  - app: 5000:5000
+############################################################################
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+  app:
+    image: a8f9ebaf0072
+    ports:
+      - "5000:5000"
+
