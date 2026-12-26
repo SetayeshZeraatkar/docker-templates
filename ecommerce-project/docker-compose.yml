@@ -1,0 +1,47 @@
+services:
+  backend:
+    build: ./server
+    container_name: ecommerce-backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    volumes:
+      - ecommerce-images:/app/images 
+    environment:
+      DB_CLIENT: pg
+      DB_USER: username
+      DB-NAME: ecommerce_dev
+      DB-HOST: db
+      DB_PASS: password 
+      NODE_ENV: development
+      NODE_PORT: 4000
+  db:
+    image: postgres:16
+    container_name: ecommerce_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ecommerce_dev
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+  frontend:
+    build: ./client
+    container_name: ecommerce-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_PROXY_HOST: http://backend:400
+    depends_on:
+      - backend
+
+
+volumes:
+  ecommerce-images:
+  postgres-data:
+
+
+
+
+
