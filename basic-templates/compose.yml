@@ -1,0 +1,26 @@
+services:
+  service-name:
+    image: image-name:tag
+    container_name: container-name
+    ports:
+      - "host-port:container-port"
+    volumes:
+      - volume-name:container-path
+    environment:
+      - VARIABLE=value
+    networks:
+      - network-name
+    restart: unless-stopped
+    depends_on:
+      - another-service
+    healthcheck:
+      test: ["CMD", "command"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  volume-name:
+
+networks:
+  network-name:

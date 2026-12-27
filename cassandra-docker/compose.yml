@@ -1,0 +1,16 @@
+services:
+  db:
+    image: cassandra:myimage
+    ports:
+      - "9042:9042"
+    volumes:
+      - cassandra-data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD_SHELL", "cqlsh 127.0.0.1 9042 -e 'DESCRIBE KEYSPACES'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+        
+volumes:
+  cassandra-data:

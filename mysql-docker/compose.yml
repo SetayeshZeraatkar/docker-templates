@@ -1,0 +1,16 @@
+services:
+  db:
+    image: mysql:myimage  
+    ports:
+      - "3306:3306"
+    volumes:
+      - "mysql-data:/var/lib/mysql"
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "127.0.0.1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s 
+
+volumes:
+  mysql-data: 

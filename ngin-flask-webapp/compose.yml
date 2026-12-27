@@ -15,8 +15,12 @@ services:
     image: nginx:latest
     ports:
       - "8080:80"
+    depends_on:
+      - app
+
   app:
-    image: a8f9ebaf0072
+    build:
+      context: ./app
+      dockerfile: Dockerfile
     ports:
       - "5000:5000"
-

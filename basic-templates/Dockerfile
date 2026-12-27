@@ -31,6 +31,10 @@ USER <username>
 
 # Health Check
 HEALTHCHECK CMD <command>
+--interval=
+--timeout=
+--retries=
+--start_period=
 
 # Default Command
 ENTRYPOINT ["<executable>"]
@@ -38,5 +42,3 @@ CMD ["<argument>"]
 
 #Shell changing
 SHELL ["/bin/bash", "-c"]
-
-
